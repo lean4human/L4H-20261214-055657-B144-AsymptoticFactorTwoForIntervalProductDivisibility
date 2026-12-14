@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "ε 等于零时前提不成立。阈值 n₀ 本身不在要求范围内，下一个自然数开始适用。n₀ 可为零。",
+      "clause": "uniform-threshold",
+      "conclusion": "每个正误差都须找到一个共同阈值，阈值之后的每个合法输入都须有满足严格界和整除的见证。",
+      "definitions": "Lean 的 ℝ 表示悬赏中的实数误差，ℕ 表示阈值和集合大小。绝对项数的比较随后在实数上进行。",
+      "dependencies": "这里只使用实数与自然数的序和逻辑蕴含，没有依赖任何外部对 n 的估计，统一性的依据是绑定变量的顺序。",
+      "hypotheses": "0 < ε 和 n₀ < n 分别限制误差和适用的集合大小。只要 n 超过阈值，其余假设均在更内层局部检查。",
+      "nonvacuity": "给任意阈值取 n=n₀+1，再用二到 n+1 的连续整数及 x=0，就得到需要处理的真实实例。",
+      "quantifiers": "先全称量化正实数 ε，再存在量化自然数 n₀，之后才全称量化 n、A 和 x，所以阈值只可依赖 ε。",
+      "scope_and_credit": "此层对应 Erdős 1992 年印刷页 35 的 n>n₀(ε) 悬赏表述。原刊同段还问及所有 n 的精确两倍上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "含一的集合被排除，含二的集合允许。空集无法通过正项数条件。出现重复的列表无法作为这样的原文序列。",
+      "clause": "input-set",
+      "conclusion": "任何满足这两条前提的有限集都进入同一个统一上界。原文序列的末项在有限集表示中由最大元给出。",
+      "definitions": "Finset ℕ 表示无重复的自然数有限集合。将其中的元素按大小排列正好得到原文的严格递增整数列。",
+      "dependencies": "这里使用 Mathlib 的 Finset.card 和自然数比较。严格递增序列与有限集的对应只依赖排序及无重复性。",
+      "hypotheses": "A.card = n 给出项数相等，∀ a ∈ A, 1 < a 在自然数上等价于每项至少为二。n 的正性由严格阈值蕴含。",
+      "nonvacuity": "每个正 n 都可以取二到 n+1 的整数。例如 n=3 时集合二、三、四满足项数和逐项下界。",
+      "quantifiers": "固定正 n 后全称量化 A。元素下界对 A 中每一个 a 分别要求，合格性位于任意偏移和选择见证之前。",
+      "scope_and_credit": "输入条件直接来自 1992 年印刷页 34 的 1<a₁<⋯<aₙ 定义，关联 1959 年 Erdős 与 Surányi 的一般问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "如 M=4 且 x=0，区间为一到四。x=5 时区间为六到九，五被排除而九被包含。",
+      "clause": "interval",
+      "conclusion": "选取的区间确切包含从 x+1 到 x+M 的 M 项，右端的 x+M 允许入选，每个实例的区间长度由 A 决定。",
+      "definitions": "非空 A 的 `A.sup id` 是 A 中最大元 M。`Finset.Ioc x (x + M)` 在自然数上枚举大于 x 且至多 x+M 的数。",
+      "dependencies": "最大元对应自然数上非空有限集的 sup，区间对应 Mathlib 的 Finset.Ioc。两处记号来自固定 Lean 目标。",
+      "hypotheses": "由 n₀<n 与 A.card=n 推出 A 非空，故最大元可按原文解释。x 为自然数恰好实现原稿的非负整数偏移。",
+      "nonvacuity": "每个输入 A 都有 M≥2，故任何偏移下都有至少两项可选。任意偏移都保留相同的区间长度 M。",
+      "quantifiers": "每个合格 A 之后全称量化自然数 x。x 的取值可随实例变化，所有偏移仍共用最外层给定误差的阈值。",
+      "scope_and_credit": "1992 年印刷页 34 把区间长度定为末项 aₙ。Chen 定理 1.3 的 M≥8n³ 是其长区间结果专用的条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当区间项数已经严格小于所需实数界时，整个区间可用作见证。例如 A 为二到 n+1，且 n≥2。",
+      "clause": "selection",
+      "conclusion": "见证可为区间的真子集或整个区间，选中项互不相同，且可同时为多个输入整数的质因数贡献乘积因子。",
+      "definitions": "B 是自然数有限集合，子集符号约束 B 的每个成员来自同一个给定区间，并且集合成员各计一次。",
+      "dependencies": "Mathlib 的有限集包含保证成员位置。说明整除可行性时用到阶乘和二项式系数恒等式，这些是审核中的数学解释。",
+      "hypotheses": "存在量词位于集合大小、元素下界与偏移量之后。包含、项数界和整除均约束同一个 B。",
+      "nonvacuity": "区间全部元素的乘积等于 M! 乘以组合数 C(x+M,M)，所以至少存在满足包含及整除的 B，剩下的要求是控制项数。",
+      "quantifiers": "对每个给定 n、A 与 x 分别存在一个 B，因此单个见证只需解决一个实例，统一的是外层阈值和项数界。",
+      "scope_and_credit": "对应原刊从给定区间选择若干互异项的任务。同页的逐项分配互异倍数问题对每个输入整数另作配对要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "例如取 n=10、ε=0.1 得到实数界 21，二十项允许，二十一项因等号被排除。",
+      "clause": "strict-cardinality",
+      "conclusion": "同一个 B 必须同时满足严格小于 (2+ε)n 和乘积整除，这实现了原题对最小统一上界的要求。",
+      "definitions": "将 B.card 和 n 转成实数后，与实数 (2+ε)n 比较。严格界对应的最大允许整数是该界向上取整后减一。",
+      "dependencies": "对自然数项数作实数比较直接表达原文严格界。与 g(n) 的等价依赖统一整数上界的最小性以及取整。",
+      "hypotheses": "n 为正且 ε>0，所以至多 2n 项的见证必然满足严格不等式。大于二的固定系数仅凭该通用界无法覆盖任意小正 ε。",
+      "nonvacuity": "对 A 取二到 n+1 且 x=0 时，B=A 已整除，n 项严格小于 (2+ε)n，体现了项数条件可实现。",
+      "quantifiers": "项数界对每个实例里的存在见证 B 检查。ε 由最外层给定，不能在看过 n、A 或 x 后调整。",
+      "scope_and_credit": "对应 1992 年悬赏的不等号。Chen 的至多十二倍和十一倍普适界覆盖较大的预算，长区间定理仅覆盖其假设成立的集合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空 B 的乘积为一，输入乘积大于一，故空 B 不能作为任何合格输入的整除见证。",
+      "clause": "product-divisibility",
+      "conclusion": "A 的乘积整除 B 的乘积，即 B 的乘积是 A 的乘积的自然数倍，方向与两种语言的展示式及原刊一致。",
+      "definitions": "两侧分别为 A 与 B 中全部自然数成员各出现一次的有限乘积，Lean 中整除符号左侧是除数。",
+      "dependencies": "Mathlib 的 Finset.prod id 给出两个自然数乘积，Lean 的自然数整除表达倍数关系。审核结论独立于外部解答声明。",
+      "hypotheses": "A 非空且每项至少为二，输入乘积大于一。B 只使用所给正整数区间中的互异成员。",
+      "nonvacuity": "取 A 为二、三、四且 x=0，B=A 时两边乘积均为二十四。对非零偏移也可用完整区间得到整除见证。",
+      "quantifiers": "输入集合的乘积由已全称量化的 A 确定，输出乘积取自同一个局部存在见证 B，整除关系对该实例判断。",
+      "scope_and_credit": "对应 Erdős 1992 年印刷页 34 的乘积倍数条件。Chen 的固定声明保留同一整除方向，提供的是较大系数的项数上界。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8d38b2aee13dda82049c6b45dd26ea59fa344e4fe71519dc27a8629443378bd2",
+  "repository": "lean4human/L4H-20261214-055657-B144-AsymptoticFactorTwoForIntervalProductDivisibility",
+  "reviewer_operation": "site-review-aV2CelFhPlY315yjP5iRs-xeVs9I1D-Vbfr1cP1iQJ0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "按台账 ledger.json 的 1109-032 条定位原件和实现回执。最初给出的 workers/1109-032 路径不存在。E708 索引只用于定位，原题以固定原刊为准。已核读 Hardy–Ramanujan Journal 第 15 卷的 HAL v1 PDF 第 2–3 页（印刷页 34–35，SHA-256 2e7c2cc0b016e07364f1d5395a9b5a8a5fa46d747535aacef6b5555abf5c02e4）。原刊页 35 在公式（1）的讨论后悬赏 100 美元或 1000 卢比，取较高者，征求 g(n) < (2 + ε)n（n > n₀(ε)）的证明或否证。同段另问精确两倍上界。https://hal.science/hal-01108666v1/document#page=3\n\n原刊页 34 的递增整数列恰好对应合格有限集，每个偏移下选取互异区间项。‘g(n) integers’按统一的至多 g(n) 项理解，陈氏第 14 版第 1 节也明确采用这一读法。若要求等于同一项数，从二到 n+1 的集合只有 n+1 个区间位置，当统一界高于 n+1 时就无法补齐。令 r=(2+ε)n。若 Lean 命题成立，每个实例都有至多 ⌈r⌉−1 项的见证，所以 g(n)≤⌈r⌉−1<r。反过来，g(n)<r 提供每个实例的见证，且项数严格低于 r。固定命题的否定给出一个正 ε，对于任意阈值都有更大 n、一个合格 A 及一个 x，使任何满足包含和整除条件的 B 都至少需要 r 项。单个有限 n 的反例无法否定这条渐近命题。若正命题成立，结合原刊的任意正误差下界可推出 g(n)/n 趋于二。https://hal.science/hal-01108666v1/document#page=2\n\n1959 年 Erdős 与 Surányi 的原刊第 9 节（印刷页 44，PDF 第 6 页）给出素数两两乘积的下界构造并提出比值能否更坏，印刷页 48 的德文摘要记载任意正误差下、充分大 n 可需超过相应项数。1992 年 Erdős 以共同提问的口吻重述问题并给出明确的悬赏不等式，因此两人是问题归属、1992 是所引原文年份，1992 年论文作者只署 Erdős，三者与同版管理引文一致。研究论文、开放问题、Erdős 问题和数论四个标签有据，kind=open-question 对应原刊未决的精确渐近目标。https://users.renyi.hu/~p_erdos/1959-07.pdf#page=6\n\n已核对 Haoyu Chen 2026 年 9 月 8 日 Zenodo 第 14 版 DOI 10.5281/zenodo.22660853（PDF SHA-256 eeeb97756a70b0de6858349e404a419e53c039e47d20fd898cad634640585378）。定理 1.3 与第 5 节在 M≥8n³ 时对任意 x 给出至多 2n 项，故在这一范围直接满足冻结题的严格上界。定理 1.4 在 M≤2n 时取 k=2 也覆盖该短区间范围。由此仍需处理中间范围 2n<M<8n³。定理 1.2 的渐近界包含趋于无穷的平方根因子。推论 17.2 给出 12n，推论 18.2 给出书面的 11n，均不能推出对任意正 ε 的统一渐近界。第 18 节关于特定铰链不等式的反例约束该证明方法，未给出违背原题的区间选取实例。https://zenodo.org/records/22660853\n\n固定提交 dc150fd723184cc4e6f367aac6e7a8c9c7890f34 的 Chain.lean 第 20–25 行实际声明 Erdos708H97.g_le_12n，证明体调用已提供的铰链不等式和归约。它对每个正 n、合格 A 和任意自然数偏移给出同方向的整除与至多 12n 项的结论，覆盖本站实例的定义域，系数仍不足以回答悬赏。Zenodo 记录和该提交的许可证均为 CC0。上游通过内核检查的状态来自论文第 40 页的作者报告。本站准入与解答状态需各自的正式 CI 和同次产物。已核查的固定材料只提供部分结果，因而管理回读中的 Chen 引文作为背景，三条引文均无需 written-proof 或 prior-solution 角色。https://github.com/chy4pro/erdos-708-explicit-upper-bounds/blob/dc150fd723184cc4e6f367aac6e7a8c9c7890f34/lean/Erdos708/H97/Chain.lean#L20-L25\n\n管理回读 HTTP 200，题号与 revision 3 一致。冻结 README 和 Target.lean 与未截断的固定 blob 副本逐字一致，目标的 SHA-256 与审核坐标吻合。实际管理回读的双语题名、题面、假设与来源说明和冻结稿一致。指定 KaTeX 0.19.1 对每种语言的八处题面公式和七处假设公式渲染出 HTML 与 MathML，未发现遗留定界符，展示式的连接词按语言对应。量词、端点、不等式与整除方向经源码核对。此处支持本修订的来源审核，题仓正式验证回执仍需由本站取得。",
+  "source_digest": "5b73da460094d84bb819ab343abc64893693a680e4e1ef22c0219620f3f8cb14",
+  "target_id": "proposition"
+}
