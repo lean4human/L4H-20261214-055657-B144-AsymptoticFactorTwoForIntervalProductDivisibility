@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c6ffe9472be29818730951deafdc433bda1822c0d91185fe2e05b7ef82ff0b09",
-      "source": {
-        "revision": "bcbc19139e2ffe15218c8e790caeb709c9e90428",
-        "path": "README.md",
-        "sha256": "5b73da460094d84bb819ab343abc64893693a680e4e1ef22c0219620f3f8cb14",
-        "authors": [
-          "Paul Erdős",
-          "János Surányi"
-        ],
-        "locator": "Erdős (1992), Section 1, printed p. 34 for the definition and p. 35 for the prize question following equation (1).",
-        "prior_credit": "Erdős and Surányi gave the asymptotic lower bound with leading coefficient two in 1959. Chen's 2026 preprint gives universal upper bounds with larger coefficients and attains the factor two when the interval is sufficiently long."
-      },
       "reading": {
         "en": {
           "statement": "Is it true that for every real $\\varepsilon>0$ there is a natural number $n_0$ such that, whenever $n>n_0$, for every admissible $n$-element set $A$ and every offset $x$, one can choose a subset $B\\subseteq I$ satisfying\n$$\n\\lvert B\\rvert < (2+\\varepsilon)n\n\\qquad\\text{and}\\qquad\n\\prod_{a\\in A}a \\mid \\prod_{b\\in B}b \\, ?\n$$",
@@ -36,7 +23,44 @@
           "title": "区间乘积整除所需项数的渐近两倍上界",
           "value": "本命题精确表述悬赏所问的统一选取项数上界，覆盖所有给定集合和区间偏移量。若命题成立，结合已知下界，就能确定最坏情形下所需项数的渐近首项系数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "自然数阈值允许零，n₀<n 保证 n 为正及 A 非空。偏移零给出从一到最大元的区间。Ioc 在自然数上排除 x 并包含 x+M。实数界为整数时等号也被排除。",
+        "correspondence": {
+          "conclusion": "对每个合格实例存在同一个区间子集 B，其项数严格小于实数界，且其乘积是输入集合乘积的倍数。",
+          "correspondence": "把有限集升序排列可还原原刊序列。对固定 ε 和阈值以上的 n，严格小于界的最大整数是该实数界的上取整减一，故逐实例存在 B 等价于最小统一选取上界低于同一实数界。",
+          "definitions": "原文的严格递增整数列按集合表示，末项对应非空有限集的最大元。g(n) 是对所有合格集合及偏移通用的最小选取项数上界，冻结目标直接量化各实例。",
+          "hypotheses": "ε 为正实数，n 大于只依赖 ε 的自然数阈值。A 有 n 个互异整数且各自至少为二，x 是任意非负整数，区间长度固定为 A 的最大元。",
+          "reviewer": "site-review-aV2CelFhPlY315yjP5iRs-xeVs9I1D-Vbfr1cP1iQJ0",
+          "scope": "本站目标覆盖悬赏的渐近上界。同页问及所有 n 的精确两倍上界，后文还提出固定选 n 项的最小区间倍数及逐项分配互异倍数的问题。后续论文的长区间结果和较大系数的统一界只覆盖各自的范围。",
+          "source_statement": "Erdős 1992 年原刊第 1 节的印刷页 34 定义 g(n)，页 35 在公式（1）的讨论后悬赏判定每个正 ε 对充分大的 n 是否有 g(n) < (2+ε)n。https://hal.science/hal-01108666v1/document#page=3"
+        },
+        "dependencies": "冻结目标导入 Mathlib，使用有限集的项数、上确界、半开区间、乘积以及自然数到实数的转换。目标写成闭合 Prop，源码比较没有引用陈氏上游定理。本站结果由同一目标上的正式 CI 和对应回执确认。",
+        "domains": "阈值、集合项数、偏移量、区间元素均取自然数。自然数上的一小于 a 等价于二小于等于 a。两个项数在严格上界的比较中转成实数，产品及整除留在自然数上。",
+        "evidence": {
+          "audit_sha256": "41a2a53db7dd2fa86d7baf445accc90693b2a7e6e2be7047e78faf47cc9162bd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8d38b2aee13dda82049c6b45dd26ea59fa344e4fe71519dc27a8629443378bd2"
+        },
+        "nonvacuity": "任意阈值以上都有 n，且每个正 n 都有由二到 n+1 构成的合格 A，偏移可取零。一般实例中 A 的乘积整除 M 的阶乘，而区间全部元素的乘积是 M 的阶乘乘以二项式系数，故整除条件本身存在可行子集。",
+        "preparer": "site-publication-bcbc19139e2ffe15218c8e790caeb709c9e90428",
+        "reviewer": "site-review-aV2CelFhPlY315yjP5iRs-xeVs9I1D-Vbfr1cP1iQJ0",
+        "source_sha256": "5b73da460094d84bb819ab343abc64893693a680e4e1ef22c0219620f3f8cb14",
+        "target_digest": "c6ffe9472be29818730951deafdc433bda1822c0d91185fe2e05b7ef82ff0b09"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "János Surányi"
+        ],
+        "locator": "Erdős (1992), Section 1, printed p. 34 for the definition and p. 35 for the prize question following equation (1).",
+        "path": "README.md",
+        "prior_credit": "Erdős and Surányi gave the asymptotic lower bound with leading coefficient two in 1959. Chen's 2026 preprint gives universal upper bounds with larger coefficients and attains the factor two when the interval is sufficiently long.",
+        "revision": "bcbc19139e2ffe15218c8e790caeb709c9e90428",
+        "sha256": "5b73da460094d84bb819ab343abc64893693a680e4e1ef22c0219620f3f8cb14"
+      },
+      "state": "ready",
+      "target_digest": "c6ffe9472be29818730951deafdc433bda1822c0d91185fe2e05b7ef82ff0b09"
     }
   }
 }

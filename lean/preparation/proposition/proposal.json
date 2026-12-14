@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every real $\\varepsilon>0$ there is a natural number $n_0$ such that, whenever $n>n_0$",
+      "id": "uniform-threshold",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n  ∃ n₀ : ℕ, ∀ n : ℕ, n₀ < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n$ be a positive integer. Let $A$ be a set of $n$ distinct integers, each at least $2$",
+      "id": "input-set",
+      "lean_fragment": "∀ A : Finset ℕ, A.card = n → (∀ a ∈ A, 1 < a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "记 $M=\\max A$。偏移量 $x$ 可以是任意非负整数，区间为 $I=\\{x+1,x+2,\\ldots,x+M\\}$。",
+      "id": "interval",
+      "lean_fragment": "∀ x : ℕ, ∃ B : Finset ℕ,\n        B ⊆ Finset.Ioc x (x + A.sup id)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个满足假设的 $n$ 元集合 $A$ 和任意偏移量 $x$，都能选出子集 $B\\subseteq I$",
+      "id": "selection",
+      "lean_fragment": "∀ x : ℕ, ∃ B : Finset ℕ,\n        B ⊆ Finset.Ioc x (x + A.sup id) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lvert B\\rvert < (2+\\varepsilon)n",
+      "id": "strict-cardinality",
+      "lean_fragment": "(B.card : ℝ) < (2 + ε) * (n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\prod_{a\\in A}a \\mid \\prod_{b\\in B}b",
+      "id": "product-divisibility",
+      "lean_fragment": "(A.prod id ∣ B.prod id)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bcbc19139e2ffe15218c8e790caeb709c9e90428",
+  "reading": {
+    "en": {
+      "contribution": "The Lean formulation encodes the prize question as a closed proposition about finite sets, a uniform threshold, and the product of the selected interval terms. A proof or disproof of that proposition answers the stated prize question.",
+      "credit": "Paul Erdős and János Surányi established the asymptotic lower bound and raised the question of a worse ratio in 1959. Erdős stated the prize question in 1992. Haoyu Chen later obtained larger uniform upper bounds and a twofold upper bound for sufficiently long intervals.",
+      "motivation": "Erdős offered a prize for deciding the asymptotic upper bound on the number of terms needed in the worst case. An affirmative answer would combine with the known lower bound to determine the leading coefficient.",
+      "statement": "Is it true that for every real $\\varepsilon>0$ there is a natural number $n_0$ such that, whenever $n>n_0$, for every admissible $n$-element set $A$ and every offset $x$, one can choose a subset $B\\subseteq I$ satisfying\n$$\n\\lvert B\\rvert < (2+\\varepsilon)n\n\\qquad\\text{and}\\qquad\n\\prod_{a\\in A}a \\mid \\prod_{b\\in B}b \\, ?\n$$",
+      "title": "Asymptotic factor-two bound for selecting a divisible product from an interval"
+    },
+    "zh": {
+      "contribution": "Lean 将悬赏问题表述为一个闭合命题，明确有限集合、统一阈值和所选区间整数的乘积。证明或否证这个命题即可回答所录悬赏问题。",
+      "credit": "保罗·埃尔德什和亚诺什·苏拉尼于 1959 年给出渐近下界，并问这个比值能否显著增大。埃尔德什于 1992 年明确提出悬赏问题。Haoyu Chen 后来给出了系数较大的统一上界，以及长区间情形的两倍上界。",
+      "motivation": "埃尔德什悬赏判定最坏情形下所需项数的渐近上界。若命题成立，与已知下界合用即可确定渐近首项系数。",
+      "statement": "是否对每个实数 $\\varepsilon>0$，都存在自然数 $n_0$，使得当 $n>n_0$ 时，对每个满足假设的 $n$ 元集合 $A$ 和任意偏移量 $x$，都能选出子集 $B\\subseteq I$，满足\n$$\n\\lvert B\\rvert < (2+\\varepsilon)n\n\\qquad\\text{且}\\qquad\n\\prod_{a\\in A}a \\mid \\prod_{b\\in B}b \\, ?\n$$",
+      "title": "区间乘积整除所需项数的渐近两倍上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-055657-B144-AsymptoticFactorTwoForIntervalProductDivisibility",
+  "review_scope": {
+    "boundary_cases": "自然数阈值允许零，n₀<n 保证 n 为正及 A 非空。偏移零给出从一到最大元的区间。Ioc 在自然数上排除 x 并包含 x+M。实数界为整数时等号也被排除。",
+    "correspondence": {
+      "conclusion": "对每个合格实例存在同一个区间子集 B，其项数严格小于实数界，且其乘积是输入集合乘积的倍数。",
+      "correspondence": "把有限集升序排列可还原原刊序列。对固定 ε 和阈值以上的 n，严格小于界的最大整数是该实数界的上取整减一，故逐实例存在 B 等价于最小统一选取上界低于同一实数界。",
+      "definitions": "原文的严格递增整数列按集合表示，末项对应非空有限集的最大元。g(n) 是对所有合格集合及偏移通用的最小选取项数上界，冻结目标直接量化各实例。",
+      "hypotheses": "ε 为正实数，n 大于只依赖 ε 的自然数阈值。A 有 n 个互异整数且各自至少为二，x 是任意非负整数，区间长度固定为 A 的最大元。",
+      "reviewer": "site-review-aV2CelFhPlY315yjP5iRs-xeVs9I1D-Vbfr1cP1iQJ0",
+      "scope": "本站目标覆盖悬赏的渐近上界。同页问及所有 n 的精确两倍上界，后文还提出固定选 n 项的最小区间倍数及逐项分配互异倍数的问题。后续论文的长区间结果和较大系数的统一界只覆盖各自的范围。",
+      "source_statement": "Erdős 1992 年原刊第 1 节的印刷页 34 定义 g(n)，页 35 在公式（1）的讨论后悬赏判定每个正 ε 对充分大的 n 是否有 g(n) < (2+ε)n。https://hal.science/hal-01108666v1/document#page=3"
+    },
+    "dependencies": "冻结目标导入 Mathlib，使用有限集的项数、上确界、半开区间、乘积以及自然数到实数的转换。目标写成闭合 Prop，源码比较没有引用陈氏上游定理。本站结果由同一目标上的正式 CI 和对应回执确认。",
+    "domains": "阈值、集合项数、偏移量、区间元素均取自然数。自然数上的一小于 a 等价于二小于等于 a。两个项数在严格上界的比较中转成实数，产品及整除留在自然数上。",
+    "nonvacuity": "任意阈值以上都有 n，且每个正 n 都有由二到 n+1 构成的合格 A，偏移可取零。一般实例中 A 的乘积整除 M 的阶乘，而区间全部元素的乘积是 M 的阶乘乘以二项式系数，故整除条件本身存在可行子集。",
+    "preparer": "site-publication-bcbc19139e2ffe15218c8e790caeb709c9e90428",
+    "reviewer": "site-review-aV2CelFhPlY315yjP5iRs-xeVs9I1D-Vbfr1cP1iQJ0",
+    "source_sha256": "5b73da460094d84bb819ab343abc64893693a680e4e1ef22c0219620f3f8cb14",
+    "target_digest": "c6ffe9472be29818730951deafdc433bda1822c0d91185fe2e05b7ef82ff0b09"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "János Surányi"
+    ],
+    "locator": "Erdős (1992), Section 1, printed p. 34 for the definition and p. 35 for the prize question following equation (1).",
+    "path": "README.md",
+    "prior_credit": "Erdős and Surányi gave the asymptotic lower bound with leading coefficient two in 1959. Chen's 2026 preprint gives universal upper bounds with larger coefficients and attains the factor two when the interval is sufficiently long.",
+    "revision": "bcbc19139e2ffe15218c8e790caeb709c9e90428",
+    "sha256": "5b73da460094d84bb819ab343abc64893693a680e4e1ef22c0219620f3f8cb14"
+  },
+  "source_digest": "5b73da460094d84bb819ab343abc64893693a680e4e1ef22c0219620f3f8cb14",
+  "sources": {
+    "README.md": {
+      "sha256": "5b73da460094d84bb819ab343abc64893693a680e4e1ef22c0219620f3f8cb14"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ ε : ℝ, 0 < ε →\n  ∃ n₀ : ℕ, ∀ n : ℕ, n₀ < n →\n    ∀ A : Finset ℕ, A.card = n → (∀ a ∈ A, 1 < a) →\n      ∀ x : ℕ, ∃ B : Finset ℕ,\n        B ⊆ Finset.Ioc x (x + A.sup id) ∧\n        (B.card : ℝ) < (2 + ε) * (n : ℝ) ∧\n        (A.prod id ∣ B.prod id)\n)\n",
+    "state": "preparing",
+    "target_digest": "c6ffe9472be29818730951deafdc433bda1822c0d91185fe2e05b7ef82ff0b09"
+  },
+  "target_id": "proposition"
+}
